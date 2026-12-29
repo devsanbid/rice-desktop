@@ -1,0 +1,10 @@
+/caelestia-shell.exe
+/licenses/
+/LICENSE
+/THIRD_PARTY.md
+/kit-build.zip
+/RiceDesktop-Setup.exe
+/RiceKit/Flow/packages/*.nupkg
+*.log
+*.bak
+*.tmp

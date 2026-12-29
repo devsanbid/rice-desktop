@@ -1,0 +1,254 @@
+# MotionWM Example Configuration (TOML)
+# Parsed on startup and explicit reload (`motionwm reload` / Alt+Shift+O),
+# strictly outside the animation frame loop.
+
+[layout]
+# How the desktop as a whole behaves:
+# - "hyprland": tiles share the display. Workspaces have fixed numbers.
+# - "niri": every workspace is a strip of columns that keep their width, and the
+#   display scrolls along it. Workspaces lie below each other, always with one
+#   more that is empty. default_mode does not count then.
+style = "hyprland"
+# Left Win + [ or ] cycles profiles for the current workspace.
+# Choose equal_columns, rows, grid, vertical_stack, horizontal_stack,
+# right_main_vertical_stack, bottom_main_horizontal_stack, dwindle or scrolling.
+default_mode = "equal_columns"
+# Optional starting profiles for local workspaces (length between local and max workspaces).
+# workspace_modes = ["equal_columns", "grid", "vertical_stack", "dwindle"]
+local_workspaces_per_monitor = 4
+max_workspaces_per_monitor = 10
+persistent_empty_workspaces = true
+focus_follows_cursor = false
+mouse_follows_focus = false
+smart_gaps = false
+# Strips of columns, in the "scrolling" layout and with the style of Niri:
+# so many new columns fit on the display.
+scrolling_columns = 2
+# "right", "down", or "auto" for down on a portrait display and right on others.
+scrolling_direction = "auto"
+# Keeps the focused column in the middle of the display.
+center_focused_column = false
+# Percent of the display. Left Win + Alt + W goes from one width to the next.
+column_widths = [33.33, 50, 66.67, 83.33, 100]
+
+[gaps]
+# DPI-scaled logical pixel gaps at 96 DPI:
+# 125% (120 DPI) -> 15 px inner / 10 px outer
+# 175% (168 DPI) -> 21 px inner / 14 px outer
+inner_logical_px = 12
+outer_logical_px = 8
+# Optional DPI-scaled reserved margins for non-docked bars that do not connect over
+# [bar_compat] (connected trusted bars such as Zebar are measured automatically per display).
+# Each edge must be <= 512 logical px.
+# reserved_top_logical_px = 0
+# reserved_right_logical_px = 0
+# reserved_bottom_logical_px = 0
+# reserved_left_logical_px = 0
+
+[appearance]
+borders_enabled = true
+focused_border_hex = "#ceb8f8"
+unfocused_border_hex = "#47434f"
+# Optional border colors for grouped (stacked) windows.
+# stacked_focused_border_hex = "#f9e2af"
+# stacked_unfocused_border_hex = "#585b70"
+# Optional border colors used automatically when Windows is in Light mode.
+# light_focused_border_hex = "#1e66f5"
+# light_unfocused_border_hex = "#acb0be"
+# light_stacked_focused_border_hex = "#df8e1d"
+# light_stacked_unfocused_border_hex = "#bcc0cc"
+rounded_corners = true
+hover_highlight = true
+# Stacked window tab bars use the desktop helper with a loopback bar connection.
+stack_tabs = true
+stack_bar_height = 26
+stack_bar_rounded = true
+stack_bar_bg_hex = "#0f172a"
+stack_bar_active_bg_hex = "#25354d"
+stack_bar_hover_bg_hex = "#364662"
+stack_bar_text_hex = "#ffffff"
+# Optional active tab text/indicator and Windows Light mode stacked bar overrides:
+# stack_bar_active_text_hex = "#ffffff"
+# stack_bar_indicator_hex = "#ceb8f8"
+# light_stack_bar_bg_hex = "#eff1f5"
+# light_stack_bar_active_bg_hex = "#dce0e8"
+# light_stack_bar_hover_bg_hex = "#ccd0da"
+# light_stack_bar_text_hex = "#4c4f69"
+# Width 0 keeps native Windows borders. 1 to 12 renders native anti-aliased custom borders.
+border_width = 0
+# Optional custom corner radius (0 to 24 logical px) for custom borders (defaults to 8 when rounded_corners = true).
+# border_radius = 8
+# Percent. Lower values let the wallpaper show through, for example 94 and 82.
+focused_opacity = 100
+unfocused_opacity = 100
+hide_title_bars = false
+# Hide the Windows taskbar across all displays while MotionWM runs (Alt+Shift+B toggles it).
+hide_taskbar = true
+
+[motion]
+# Set enabled to false for instant placement everywhere, or set any duration
+# to 0 to disable that event. Durations are in milliseconds, up to 2000.
+enabled = true
+# Windows also jump to their places while "Animation effects" is off in the
+# settings of Windows (Accessibility, Visual effects). Set false to animate anyway.
+follow_windows = true
+# Renderer selection:
+# - "hybrid": persistent DirectComposition scene graph, GPU texture pool, and
+#   compute-shader frame validation (falls back cleanly to "legacy" if unavailable).
+# - "legacy": previous DWM/DirectComposition overlay presenter.
+# - "native": no transition overlays (instant native placement).
+renderer = "hybrid"
+# DirectComposition compositor-clock slides (controls timing for "legacy", and selects
+# "hybrid" when `renderer` is omitted; explicit `renderer = "hybrid"` always uses compositor timing).
+compositor_slides = true
+# Cache WGC-captured window textures in DirectComposition GPU surfaces across
+# transitions (bounded LRU, falls back cleanly to DWM stills when cold).
+gpu_surface_cache = true
+# Optional hybrid GPU compositor resource & validation tuning:
+# gpu_memory_budget_mb = 160 # Otherwise 1 % of the PC's memory, from 64 to 160.
+# max_cached_surfaces = 20
+# max_variants_per_window = 6
+# capture_retention_ms = 3000
+# adaptive_repaint_protection = true
+# diagnostics = false
+# Choose "hyprland" for the reference easeOutQuart curve, "balanced" for a
+# gentler start, "ease_out" for the original curve, "smooth" for cubic Bézier
+# easing, or "linear" for constant speed. "glide" crosses tiles directly and
+# fades workspaces in place.
+# Set each option independently to keep sliding workspaces or wrapping swaps.
+workspace_easing = "hyprland"
+window_easing = "hyprland"
+workspace_switch_ms = 165
+move_and_follow_ms = 145
+# Mixed-DPI windows can finish painting under a stationary preview.
+monitor_transfer_ms = 220
+open_ms = 170
+small_adjustment_ms = 75
+# Swaps of tiles that keep their size. Leave it out to use the value below.
+swap_ms = 165
+reflow_or_swap_ms = 180
+# The border color when the focus moves to another window.
+border_ms = 250
+
+[input]
+# A lone Left Win tap opens Start. While the Wincast launcher runs, it gets this
+# registered Windows message instead.
+bare_win_message = "Wincast_Toggle"
+route_launcher_to_cursor_monitor = true
+resize_step_percent = 2
+# Percentage of the display usable area moved per keyboard step for floating windows (1..=100; 100 snaps to the edge).
+floating_move_step_percent = 5
+# Hold Left Win and drag from anywhere inside a window: the left mouse button moves it, the
+# right one resizes it.
+drag_with_win = true
+
+[bar_compat]
+# GlazeWM v3 compatible WebSocket IPC server for YASB, Caelestia, Zebar, and custom bars.
+# Runs off the animation frame path on a dedicated background thread.
+enabled = true
+bind_addr = "127.0.0.1:6123"
+# External bars need their exact Windows executable path (matched case-insensitively).
+# WebView2 bars like Zebar ('C:\Program Files\glzr.io\Zebar\zebar.exe') are supported directly.
+# Each grant permits reading window titles and sending control commands.
+# Restart MotionWM after changing this section. The built-in bar needs no grant.
+# trusted_clients = ['C:\Program Files\glzr.io\Zebar\zebar.exe']
+
+trusted_clients = ['@BAR@']
+
+[updates]
+# Check GitHub Releases for a newer MotionWM when the tray starts.
+check_on_startup = false
+
+# Example application rules (Caelestia, Wincast, League of Legends / Riot, and MotionWM lab
+# surfaces are already excluded by built-in safety rules).
+# Available matchers (case-insensitive; trailing ".exe" is stripped automatically):
+#   process_equals, process_prefix, process_contains,
+#   class_equals, class_prefix, title_equals, title_contains
+#   process_regex, class_regex, title_regex and their exclude_ variants.
+# [[rules]]
+# name = "video-overlay"
+# process_regex = '^(chrome|firefox)$'
+# title_regex = 'picture.in.picture'
+# exclude_title_regex = 'settings'
+# action = "float"
+# centered = false
+# topmost = true # Above all tiles, also when you click on one.
+
+[[rules]]
+name = "float-task-manager"
+process_equals = "Taskmgr"
+action = "float"
+centered = true
+topmost = true
+
+[[rules]]
+name = "ignore-snipping-overlay"
+process_equals = "ScreenClippingHost"
+action = "ignore"
+
+# [[rules]]
+# name = "ignore-valorant"
+# process_prefix = "VALORANT-Win64"
+# action = "ignore"
+
+# Optional workspace controls. See docs/workspace-controls.md.
+# A monitor index starts at 0. A local workspace number starts at 1.
+# [[rules]]
+# name = "terminal-workspace"
+# process_equals = "WindowsTerminal"
+# action = "route"
+# workspace = 3
+
+# [[workspaces]]
+# name = "dev"
+# monitor = 1
+# workspace = 3
+# mode = "scrolling"
+# scrolling_columns = 2
+# smart_gaps = true
+# inner_logical_px = 10
+# outer_logical_px = 8
+
+# [[auto_layouts]]
+# workspace = 3
+# min_tiles = 3
+# mode = "vertical_stack"
+
+# Shortcuts for both styles. Those of one style count more, see below.
+# [bindings]
+# "Win+Alt+D" = "mode panes"
+# With the dev workspace defined above, open a terminal there.
+# "Win+Alt+T" = "focus --workspace dev ; launch wt.exe -w new"
+# "Win+Alt+F5" = "save-layout"
+# "Win+Alt+F6" = "load-layout"
+# "Win+Alt+F7" = "move-workspace --monitor 0"
+# "Win+Alt+F8" = "move-workspace --monitor 1"
+# "Win+Q" = "unbind"
+
+# Only with the style of Niri. The Settings change these under "Shortcuts".
+# [niri.bindings]
+# "Win+Tab" = "toggle-overview"
+# "Win+L" = "unbind"
+
+# Only with the style of Hyprland.
+# [hyprland.bindings]
+# "Win+Left" = "focus --direction left"
+# "Win+Shift+Left" = "move --direction left"
+
+# [modes.panes]
+# h = "stack --direction left"
+# l = "stack --direction right"
+# j = "cycle-stack next"
+# k = "cycle-stack previous"
+# u = "unstack"
+# a = "layout auto"
+# enter = "mode default"
+
+[[rules]]
+name = "launcher"
+process_equals = "Flow.Launcher"
+action = "ignore"
+
+[bindings]
+"Win+Enter" = 'launch wt.exe'
+"Win+Shift+B" = 'launch "@BRAVE@"'

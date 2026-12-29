@@ -1,0 +1,81 @@
+[appearance]
+profile_name = "Caelestia"
+theme = "caelestia"
+dynamic_wallpaper = false
+pinned_seed = "#8b68c8"
+blur_sigma_dp = 22.0
+surface_opacity = 0.949999988079071
+layer_opacity = 0.9200000166893005
+border_thickness_dp = 10.0
+border_rounding_dp = 20.0
+border_smoothing_dp = 20.0
+panel_rounding_dp = 28.0
+
+[bar]
+width_dp = 60.0
+compact_width_dp = 46.0
+modules = [
+    "logo",
+    "workspaces",
+    "spacer",
+    "active_window",
+    "spacer",
+    "tray",
+    "clock",
+    "status_icons",
+    "power",
+]
+compact_modules = [
+    "workspaces",
+    "spacer",
+    "clock",
+    "power",
+]
+status_icons = [
+    "lock_status",
+    "audio",
+    "microphone",
+    "network",
+    "bluetooth",
+    "battery",
+]
+workspace_trail = true
+clock_show_icon = true
+clock_24h = true
+clock_show_seconds = false
+
+[monitors.'\\.\DISPLAY2']
+enabled = true
+compact = true
+border_thickness_dp = 8.0
+
+[interaction]
+hover_popouts = true
+hover_dashboard = true
+hover_close_delay_ms = 280
+hide_on_fullscreen = true
+
+[hotkeys]
+dashboard = "Alt+Shift+D"
+session = "Alt+Shift+P"
+notifications = "Alt+Shift+N"
+launcher = ""
+
+[launcher]
+mode = "external"
+external_command = ""
+
+[weather]
+enabled = true
+provider = "open_meteo"
+auto_location = true
+unit = "celsius"
+refresh_minutes = 30
+
+[media]
+lyrics = true
+preferred_players = ["spotify"]
+
+[motionwm]
+ws_url = "ws://127.0.0.1:6123"
+outer_gap_compensation_dp = 0.0

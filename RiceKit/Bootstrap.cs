@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Rice Desktop Setup")]
 [assembly: AssemblyDescription("Personal Windows 11 desktop installer")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 class RiceDesktopSetup {
  static int Main(string[] args) {
   bool check=args.Length==1 && args[0]=="--check", extract=args.Length==1 && args[0]=="--extract";
@@ -17,7 +17,7 @@ class RiceDesktopSetup {
    if(extract)path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"RiceKit-Source-"+Guid.NewGuid().ToString("N").Substring(0,8));
    Console.Title="Rice Desktop | Windows 11";
    Console.WriteLine("Rice Desktop    /    "+(check?"Package test":extract?"Extract files":"Setup"));
-   if(!check && !extract)Console.WriteLine("Save open work. Desktop apps may restart. Allow Windows prompts for missing apps.");
+   if(!check && !extract)Console.WriteLine("Save open work. Desktop apps may restart. Internet required. Caps Lock remap requests administrator approval.");
    Directory.CreateDirectory(path);
    using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Kit.zip"))
    using(var zip=new ZipArchive(stream,ZipArchiveMode.Read))zip.ExtractToDirectory(path);

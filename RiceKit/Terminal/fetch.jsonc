@@ -1,0 +1,5 @@
+{
+ "logo":{"type":"file-raw","padding":{"left":1,"right":3}},
+ "display":{"separator":"  ","color":{"keys":"light_magenta","title":"light_cyan"}},
+ "modules":["title","separator",{"type":"os","key":"OS","format":"{pretty-name}"},{"type":"kernel","key":"Kernel"},{"type":"uptime","key":"Uptime"},{"type":"shell","key":"Shell"},{"type":"terminal","key":"Term"},{"type":"custom","key":"WM","format":"MotionWM / Caelestia"},"break",{"type":"cpu","key":"CPU","format":"{name}"},{"type":"memory","key":"RAM"},{"type":"disk","key":"Disk","folders":"C:\\","format":"{size-used} / {size-total}"},"break",{"type":"colors","symbol":"circle"}]
+}

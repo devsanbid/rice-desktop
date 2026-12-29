@@ -135,7 +135,11 @@ function FindPrefs {
 }
 $prefs=FindPrefs
 if($Restore -and $Check){throw 'Choose either Check or Restore.'}
-if($Restore){RestoreDesktop;return}
+if($Restore){
+ if(Test-Path "$homeDir\Terminal\Setup.ps1"){& "$homeDir\Terminal\Setup.ps1" -Restore}
+ RestoreDesktop
+ return
+}
 if(![Environment]::Is64BitOperatingSystem -or [Environment]::OSVersion.Version.Build -lt 22000){throw 'This kit requires Windows 11 x64.'}
 Write-Host 'Preparing MotionWM, Caelestia, Flow Launcher and SuperTap...'
 Folder $homeDir
@@ -187,6 +191,7 @@ if($Check){
  $snap=Import-Clixml $state
  if($snap.Files.Count -ne 4 -or $snap.Values.Count -lt 7){throw 'Backup structure check failed'}
  foreach($file in $snap.Files){if(!(SameFile $file.Path $file.Copy)){throw 'Backup file check failed'}}
+ & "$kit\Terminal\Setup.ps1" -Check
  Write-Host 'PASS. Extracted apps, generated configs, MotionWM validation, startup shortcut and backup round trip.'
  return
 }
@@ -232,5 +237,13 @@ try{
  Write-Warning $_.Exception.Message
  Write-Warning 'Restoring saved settings...'
  RestoreDesktop
+ throw
+}
+Write-Host 'Desktop ready. Installing terminal tools and AstroNvim. Internet access is required.'
+try{
+ & "$kit\Terminal\Setup.ps1"
+ Write-Host 'All components installed. Open a new Windows Terminal window.'
+}catch{
+ Write-Warning 'Desktop settings were applied. Terminal setup did not finish. Rerun the installer to retry.'
  throw
 }
